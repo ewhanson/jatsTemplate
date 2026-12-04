@@ -19,7 +19,7 @@ use DOMDocument;
 use DOMElement;
 use DOMNode;
 use PKP\context\Context;
-use PKP\peerReview\PeerReviewResourceBuilder;
+use PKP\peerReview\PeerReview as PKPPeerReview;
 use PKP\submission\reviewAssignment\ReviewAssignment;
 use PKP\submission\reviewer\recommendation\enums\ReviewerRecommendationType;
 
@@ -72,8 +72,8 @@ class PeerReview extends DOMDocument
      */
     public function create(Submission $submission, Publication $publication, Context $context): array
     {
-        $peerReviewData = PeerReviewResourceBuilder::fromSubmission($submission, $context)
-            ->make()
+        $peerReviewData = PKPPeerReview::forSubmission($submission, $context)
+            ->record()
             ->resolve();
         $reviewRounds = $peerReviewData['reviewRounds'] ?? [];
         if (empty($reviewRounds)) {
